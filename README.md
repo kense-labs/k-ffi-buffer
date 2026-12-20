@@ -1,6 +1,6 @@
 # k-ffi-buffer
 
-K1027 · 外部缓冲借用 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1027 · 外部缓冲借用 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 外部字节缓冲借用描述符，校验非空基址、长度与作用域存活标记，防止回调退出后继续借用。
 
@@ -11,7 +11,7 @@ K1027 · 外部缓冲借用 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_buffer;`：
 
 ```sh
-k add kense-labs/k-ffi-buffer --version "^0.1.0"
+k add kense-labs/k-ffi-buffer --version "^0.1.1"
 k lock
 k audit
 ```

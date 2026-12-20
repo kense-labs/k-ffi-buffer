@@ -1,0 +1,8 @@
+{
+  "scope": "外部字节缓冲借用描述符，校验非空基址、长度与作用域存活标记，防止回调退出后继续借用。",
+  "domain": "基址 0/4096、作用域存活、总长与子切片范围共 48 组外部借用校验。",
+  "mutant": [
+    "    if buf.base_addr == 0 || !buf.scope_alive || buf.len <= 0 {",
+    "    if buf.base_addr == 0 || buf.len <= 0 {"
+  ]
+}

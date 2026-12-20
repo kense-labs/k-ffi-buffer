@@ -1,7 +1,7 @@
 namespace ffi_buffer;
 
 import std;
-import .internal.core;
+import .internal.ffi_buffer_core;
 
 struct ForeignBuffer {
     base_addr:   i64  = 0,
@@ -26,7 +26,7 @@ fn borrow_bytes(buf: const ForeignBuffer&, offset: i64, len: i64) -> BorrowedByt
     if buf.base_addr == 0 || !buf.scope_alive || buf.len <= 0 {
         return BorrowedBytes { ok: false, rc: 1, .. };
     }
-    if !core::subslice_fits(buf.len, offset, len) {
+    if !ffi_buffer_core::subslice_fits(buf.len, offset, len) {
         return BorrowedBytes { ok: false, rc: 2, .. };
     }
     return BorrowedBytes { ok: true, rc: 0, addr: buf.base_addr + offset, len: len };

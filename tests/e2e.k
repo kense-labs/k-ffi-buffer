@@ -13,5 +13,6 @@ fn main() {
 
     let oob = ffi_buffer::borrow_bytes(b, 60, 8);
     assert(!oob.ok && oob.rc == 2);
+    assert(ffi_buffer::buffer_diagnostic(99) == "borrow slice exceeds foreign buffer bounds");
     print("E2E OK");
 }

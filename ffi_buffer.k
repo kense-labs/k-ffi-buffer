@@ -16,13 +16,13 @@ struct BorrowedBytes {
     len:  i64  = 0,
 }
 
-fn buffer_diagnostic(rc: i64) -> const u8[:] {
+inline fn buffer_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "null foreign pointer or expired borrow scope"; }
     return "borrow slice exceeds foreign buffer bounds";
 }
 
-fn borrow_bytes(buf: const ForeignBuffer&, offset: i64, len: i64) -> BorrowedBytes {
+inline fn borrow_bytes(buf: const ForeignBuffer&, offset: i64, len: i64) -> BorrowedBytes {
     if buf.base_addr == 0 || !buf.scope_alive || buf.len <= 0 {
         return BorrowedBytes { ok: false, rc: 1, .. };
     }
